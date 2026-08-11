@@ -1,0 +1,322 @@
+﻿using System.Collections;
+using UnityEngine;
+
+public class PatientController : MonoBehaviour
+{
+    [SerializeField] private bool isEmergencyPatient;
+    public bool IsEmergencyPatient => isEmergencyPatient;
+
+    [SerializeField] private float moveSpeed = 2.5f;
+    [SerializeField] private float exitMoveSpeed = 4f;
+    [SerializeField] private float rotationSpeed = 10f;
+
+    [SerializeField] private PatientAnimationController animationController;
+    public PatientAnimationController AnimationController => animationController;
+
+    [SerializeField] private Rigidbody rb;
+
+    [SerializeField] private float waitingChairYRotation = 180f;
+    [SerializeField] private float checkupChairYRotation = 90f;
+    [SerializeField] private float treatmentChairYRotation = 0f;
+    [SerializeField] private float preDoctorQueueYRotation = 90f;
+    [SerializeField] private float emergencyQueueYRotation = 90f;
+
+    public bool LockRotation { get; set; }
+
+    private enum PatientState
+    {
+        None, Reception, PreDoctorQueue, CheckupChair,
+        WaitingChair, TreatmentChair, EmergencyQueue, EmergencyBed, Exit
+    }
+
+    private PatientState _state;
+    private Transform _targetPoint;
+    private bool _isMoving;
+    private float _currentMoveSpeed;
+
+    // Pre-allocated path buffer — no runtime array allocation ever
+    private readonly Transform[] _pathBuffer = new Transform[3];
+    private Transform[] _pathPoints;
+    private int _pathIndex;
+    private int _pathLength;
+    private bool _isOnPath;
+    private PatientState _pendingFinalState;
+
+    private Transform[] _exitWaypoints;
+    private int _exitWaypointIndex;
+    private System.Action<PatientController> _onExitComplete;
+
+    private Vector3 _waitSpotPosition;
+    private bool _usingWaitSpotVector;
+
+    private TreatmentAreaManager _assignedTreatmentArea;
+    public void SetAssignedTreatmentArea(TreatmentAreaManager area) => _assignedTreatmentArea = area;
+
+    private void Awake() => _currentMoveSpeed = moveSpeed;
+
+    private void Update()
+    {
+        if (!_isMoving) return;
+        if (_usingWaitSpotVector) { MoveToVector3(); return; }
+        if (_targetPoint != null) MoveToTarget();
+    }
+
+    private void LateUpdate()
+    {
+        if (LockRotation || _isMoving) return;
+
+        switch (_state)
+        {
+            case PatientState.CheckupChair: SnapRotationY(checkupChairYRotation); break;
+            case PatientState.WaitingChair: SnapRotationY(waitingChairYRotation); break;
+            case PatientState.TreatmentChair: SnapRotationY(treatmentChairYRotation); break;
+            case PatientState.PreDoctorQueue: SnapRotationY(preDoctorQueueYRotation); break;
+            case PatientState.EmergencyQueue: SnapRotationY(emergencyQueueYRotation); break;
+        }
+    }
+
+    public void ForceRotation(Vector3 eulerAngles) =>
+        transform.rotation = Quaternion.Euler(eulerAngles);
+
+    private void MoveToTarget()
+    {
+        Vector3 targetXZ = new Vector3(_targetPoint.position.x, transform.position.y, _targetPoint.position.z);
+        Vector3 dir = targetXZ - transform.position;
+        float dist = dir.magnitude;
+        float step = _currentMoveSpeed * Time.deltaTime;
+
+        if (dist <= step || dist < 0.05f)
+        {
+            transform.position = targetXZ;
+            PrepareToArrive();
+            return;
+        }
+
+        if (!LockRotation)
+            transform.rotation = Quaternion.Slerp(
+                transform.rotation, Quaternion.LookRotation(dir), rotationSpeed * Time.deltaTime);
+
+        transform.position = Vector3.MoveTowards(transform.position, targetXZ, step);
+    }
+
+    private void MoveToVector3()
+    {
+        Vector3 target = new Vector3(_waitSpotPosition.x, transform.position.y, _waitSpotPosition.z);
+        Vector3 dir = target - transform.position;
+        float dist = dir.magnitude;
+        float step = _currentMoveSpeed * Time.deltaTime;
+
+        if (dist <= step || dist < 0.05f)
+        {
+            transform.position = target;
+            _usingWaitSpotVector = false;
+            _isMoving = false;
+            Arrived();
+            return;
+        }
+
+        transform.rotation = Quaternion.Slerp(
+            transform.rotation, Quaternion.LookRotation(dir), rotationSpeed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, target, step);
+    }
+
+    private void PrepareToArrive()
+    {
+        _isMoving = false;
+
+        if (_isOnPath && _pathIndex < _pathLength - 1)
+        {
+            _pathIndex++;
+            _targetPoint = _pathPoints[_pathIndex];
+            _isMoving = true;
+            return;
+        }
+
+        if (_isOnPath) { _isOnPath = false; _state = _pendingFinalState; }
+        Arrived();
+    }
+
+    private void Arrived()
+    {
+        rb?.Sleep();
+
+        if (animationController == null) return;
+
+        switch (_state)
+        {
+            case PatientState.None:
+                animationController.PlayIdle();
+                break;
+            case PatientState.Reception:
+                GameManager.Instance.reception?.PatientReachedReception(this);
+                break;
+            case PatientState.PreDoctorQueue:
+                SnapRotationY(preDoctorQueueYRotation);
+                animationController.PlayIdle();
+                GameManager.Instance.preDoctorWaiting?.PatientArrived(this);
+                break;
+            case PatientState.CheckupChair:
+                SnapRotationY(checkupChairYRotation);
+                animationController.SitOnDoctorChair();
+                GameManager.Instance.doctor?.PatientReadyAtCheckup(this);
+                break;
+            case PatientState.WaitingChair:
+                SnapRotationY(waitingChairYRotation);
+                animationController.SitOnChair();
+                break;
+            case PatientState.TreatmentChair:
+                SnapRotationY(treatmentChairYRotation);
+                animationController.SitOnChair();
+                _assignedTreatmentArea?.PatientReachedTreatmentChair();
+                break;
+            case PatientState.EmergencyQueue:
+                SnapRotationY(emergencyQueueYRotation);
+                animationController.PlayIdle();
+                GameManager.Instance.preEmergencyWaiting?.PatientArrived(this);
+                break;
+            case PatientState.EmergencyBed:
+                break;
+            case PatientState.Exit:
+                HandleExitArrival();
+                break;
+        }
+    }
+
+    private void HandleExitArrival()
+    {
+        if (Time.timeScale == 0f) return;
+
+        if (_exitWaypoints != null && _exitWaypointIndex < _exitWaypoints.Length - 1)
+        {
+            _exitWaypointIndex++;
+            _targetPoint = _exitWaypoints[_exitWaypointIndex];
+            _isMoving = true;
+            rb?.WakeUp();
+        }
+        else
+        {
+            rb?.Sleep();
+            _onExitComplete?.Invoke(this);
+            gameObject.SetActive(false);
+        }
+    }
+
+    private void SnapRotationY(float y) =>
+        transform.rotation = Quaternion.Euler(0f, y, 0f);
+
+    public void GoToReceptionCounter(Transform point) { StartMove(PatientState.Reception, point); animationController.PlayWalk(); }
+    public void GoToQueueSpot(Transform point) { StartMove(PatientState.None, point); animationController.PlayWalk(); }
+    public void GoToCheckupChair(Transform point) { StartMove(PatientState.CheckupChair, point); animationController.PlayWalk(); }
+    public void GoToWaitingChair(Transform point) { StartMove(PatientState.WaitingChair, point); animationController.PlayWalk(); }
+    public void GoToTreatmentChair(Transform point) { StartMove(PatientState.TreatmentChair, point); animationController.PlayWalk(); }
+    public void GoToEmergencyQueue(Transform point) { StartMove(PatientState.EmergencyQueue, point); animationController.PlayWalk(); }
+
+    public void GoToWaitSpot(Vector3 position, Quaternion rotation, bool isEmergencyLobby = false)
+    {
+        if (!_isMoving)
+        {
+            float dist = Vector3.Distance(
+                new Vector3(transform.position.x, 0f, transform.position.z),
+                new Vector3(position.x, 0f, position.z));
+            if (dist < 0.05f) return;
+        }
+        _isOnPath = false;
+        _usingWaitSpotVector = true;
+        _state = isEmergencyLobby ? PatientState.EmergencyQueue : PatientState.PreDoctorQueue;
+        _currentMoveSpeed = moveSpeed;
+        _waitSpotPosition = position;
+        _isMoving = true;
+        rb?.WakeUp();
+        animationController.PlayWalk();
+    }
+
+    public void SendToChairViaWaypoint(Transform waypoint, Transform chair, bool isCheckup)
+    {
+        _currentMoveSpeed = moveSpeed;
+        _pendingFinalState = isCheckup ? PatientState.CheckupChair : PatientState.WaitingChair;
+        _usingWaitSpotVector = false;
+
+        if (waypoint != null)
+        {
+            // Reuse pre-allocated buffer — no new[]
+            _pathBuffer[0] = waypoint;
+            _pathBuffer[1] = chair;
+            _pathLength = 2;
+            _pathPoints = _pathBuffer;
+            _pathIndex = 0;
+            _isOnPath = true;
+            _targetPoint = _pathBuffer[0];
+        }
+        else
+        {
+            _isOnPath = false;
+            _state = _pendingFinalState;
+            _targetPoint = chair;
+        }
+        _isMoving = true;
+        rb?.WakeUp();
+        animationController.PlayWalk();
+    }
+
+    public void SendToSeatViaPath(Transform doorWaypoint, Transform midWaypoint,
+        Transform finalSeat, bool isCheckupChair)
+    {
+        // Reuse pre-allocated buffer — no new[]
+        _pathBuffer[0] = doorWaypoint;
+        _pathBuffer[1] = midWaypoint;
+        _pathBuffer[2] = finalSeat;
+        _pathLength = 3;
+        _pathPoints = _pathBuffer;
+        _pathIndex = 0;
+        _isOnPath = true;
+        _usingWaitSpotVector = false;
+        _currentMoveSpeed = moveSpeed;
+        _pendingFinalState = isCheckupChair ? PatientState.CheckupChair : PatientState.WaitingChair;
+        _targetPoint = _pathBuffer[0];
+        _isMoving = true;
+        rb?.WakeUp();
+        animationController.PlayWalk();
+    }
+
+    public void LeaveViaWaypoints(Transform[] waypoints, System.Action<PatientController> onComplete)
+    {
+        if (waypoints == null || waypoints.Length == 0) return;
+
+        _exitWaypoints = waypoints;
+        _exitWaypointIndex = 0;
+        _onExitComplete = onComplete;
+        _isOnPath = false;
+        _usingWaitSpotVector = false;
+        _state = PatientState.Exit;
+        _currentMoveSpeed = exitMoveSpeed;
+        _targetPoint = _exitWaypoints[0];
+        _isMoving = true;
+        rb?.WakeUp();
+        animationController?.PlayWalkAfterTreatment();
+    }
+
+    public void WalkToPointDirect(Transform point)
+    {
+        if (point == null) return;
+        _isOnPath = false;
+        _usingWaitSpotVector = false;
+        _state = PatientState.EmergencyBed;
+        _currentMoveSpeed = moveSpeed;
+        _targetPoint = point;
+        _isMoving = true;
+        rb?.WakeUp();
+    }
+
+    private void StartMove(PatientState state, Transform point)
+    {
+        _isOnPath = false;
+        _usingWaitSpotVector = false;
+        _state = state;
+        _currentMoveSpeed = moveSpeed;
+        _targetPoint = point;
+        _isMoving = true;
+        rb?.WakeUp();
+    }
+
+    public bool IsMoving => _isMoving;
+}

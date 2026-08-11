@@ -1,0 +1,118 @@
+﻿using UnityEngine;
+
+public class CharacterMovement : MonoBehaviour
+{
+    public static CharacterMovement instance;
+
+    public PlayableDynamicJoystick joystick;
+    public CameraFollower playerCamera;
+    public float moveSpeed;
+    public float rotationSpeed;
+    public bool canMove;
+
+    [SerializeField] private bool enableFootstepParticles = true;
+
+    [SerializeField] private Rigidbody rb;
+    [SerializeField] private ParticleSystem footstepParticle;
+
+    private float _footstepTimer;
+    private float _footstepEffectDuration = 0.5f;
+    private float _footstepInterval = 1f;
+
+    private static readonly Vector3 Zero3 = Vector3.zero;
+    private Vector3 _cachedVelocity;
+    private Quaternion _cachedTargetRot;
+    private Vector3 _cachedDir;
+    private float _cachedMag;
+
+    private void Awake()
+    {
+        instance = this;
+        Initialize();
+    }
+
+    public void Initialize()
+    {
+        rb.linearVelocity = Zero3;
+        rb.angularVelocity = Zero3;
+        rb.constraints = RigidbodyConstraints.FreezeRotationX
+                       | RigidbodyConstraints.FreezeRotationY
+                       | RigidbodyConstraints.FreezeRotationZ;
+
+        EnablePlayerCamera(true);
+        EnableCameraFollow(true);
+        EnableMovement(true);
+        if (footstepParticle != null && !enableFootstepParticles)
+        {
+            footstepParticle.gameObject.SetActive(false);
+        }
+    }
+
+    private void Update()
+    {
+        if (!enableFootstepParticles || footstepParticle == null) return;
+
+        _cachedVelocity = rb.linearVelocity;
+        bool isMoving = canMove && (_cachedVelocity.x * _cachedVelocity.x + _cachedVelocity.z * _cachedVelocity.z) > 0.01f;
+
+        if (isMoving)
+        {
+            _footstepTimer += Time.deltaTime;
+            if (_footstepTimer >= _footstepInterval && !footstepParticle.isPlaying)
+            {
+                _footstepTimer = 0f;
+                footstepParticle.Play();
+            }
+        }
+        else
+        {
+            _footstepTimer = 0f;
+            if (footstepParticle.isPlaying)
+                footstepParticle.Stop();
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if (canMove) Move();
+        else rb.linearVelocity = Zero3;
+    }
+
+    private void Move()
+    {
+        float h = joystick.Horizontal;
+        float v = joystick.Vertical;
+        Vector3 dir = new Vector3(h, 0f, v);
+        float mag = dir.magnitude;
+
+        if (mag > 0.1f)
+        {
+            dir /= mag;
+            Vector3 currentXZ = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+            Vector3 target = dir * moveSpeed;
+            Vector3 smooth = Vector3.Lerp(currentXZ, target, 10f * Time.fixedDeltaTime);
+            rb.linearVelocity = new Vector3(smooth.x, 0f, smooth.z);
+
+            Quaternion targetRot = Quaternion.LookRotation(dir);
+            rb.MoveRotation(Quaternion.Slerp(rb.rotation, targetRot, rotationSpeed * Time.fixedDeltaTime));
+        }
+        else
+        {
+            rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, Zero3, 10f * Time.fixedDeltaTime);
+        }
+    }
+
+    public void EnableMovement(bool state)
+    {
+        canMove = state;
+        if (!state)
+        {
+            rb.linearVelocity = Zero3;
+            StopFootstep();
+            _footstepTimer = 0f;
+        }
+    }
+
+    public void EnablePlayerCamera(bool state) => playerCamera.gameObject.SetActive(state);
+    public void EnableCameraFollow(bool state) => playerCamera.enabled = state;
+}

@@ -1,0 +1,39 @@
+﻿using UnityEngine;
+using UnityEngine.UIElements;
+using UnityEngine.Video;
+
+public class CameraFollower : MonoBehaviour
+{
+    public Vector3 positionOffset;
+    public float followSpeed;
+    public Transform character;
+    Vector3 initialPosition;
+    Quaternion initialRotation;
+
+    bool canFollowCam = true;
+
+    void Awake()
+    {
+        initialPosition = transform.position;
+        initialRotation = transform.rotation;
+    }
+
+    void LateUpdate()
+    {
+        if (canFollowCam && character != null)
+        {
+            Vector3 _target = character.position + positionOffset;
+            transform.position = Vector3.Lerp(transform.position, _target, followSpeed * Time.deltaTime);
+        }
+    }
+
+    public void EnableFollowCam(bool _enable)
+    {
+        canFollowCam = _enable;
+    }
+
+    public (Vector3, Quaternion) GetCamPosition()
+    {
+        return (character.position + positionOffset, initialRotation);
+    }
+}

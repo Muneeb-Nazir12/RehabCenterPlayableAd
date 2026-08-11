@@ -1,0 +1,167 @@
+﻿using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class ReceptionManager : MonoBehaviour
+{
+    [SerializeField] private GameObject greenCircle;
+    [SerializeField] private GameObject whiteCircle;
+
+    [SerializeField] private Transform counterSpot;
+
+    [SerializeField] private PatientController patient1;
+    [SerializeField] private PatientController patient2;
+
+    [SerializeField] private Image progressFillImage;
+    [SerializeField] private float serveTime = 1.2f;
+    [SerializeField] private CashBundle receptionCashBundle;
+    [SerializeField] private TutorialPanelController treatmentPanelController;
+
+    private PatientController _patientAtCounter;
+    private PatientController _currentPatient;
+    private Coroutine _serveCoroutine;
+
+    private bool _playerInTrigger;
+    private bool _isServing;
+    private float _currentServeTimer;
+    private int _patientsServed;
+
+
+
+    private GameManager _gm;
+    private ArrowFlowManager _arrowFlow;
+    private PlayerAnimationController _playerAnim;
+    // Allocation-free serve timer
+    private bool _serveTimerActive = false;
+    private float _lastReportedProgress = -1f;
+
+    private void Start()
+    {
+        _gm = GameManager.Instance;
+        _arrowFlow = _gm.arrowFlow;
+        _playerAnim = _gm.playerAnimation;
+
+        progressFillImage.fillAmount = 0f;
+        _patientAtCounter = patient1;
+        _arrowFlow.GoToReceptionState();
+
+        _playerAnim?.SetAtReception(false);
+        ShowWhiteCircle();
+    }
+
+    public void PatientReachedReception(PatientController patient)
+    {
+        patient.AnimationController.PlayIdle();
+        _patientAtCounter = patient;
+        if (_playerInTrigger) TryServeNext();
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        _playerInTrigger = true;
+        ShowGreenCircle();
+        _playerAnim?.SetAtReception(true);
+
+        if (_patientsServed < 2) _arrowFlow.HideTemporarily();
+        else _arrowFlow.Restore();
+
+        if (_currentPatient != null && !_isServing) ResumeServe();
+        else TryServeNext();
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        _playerInTrigger = false;
+        ShowWhiteCircle();
+        _playerAnim?.SetAtReception(false);
+        PauseServing();
+        if (_patientsServed < 2) _arrowFlow.Restore();
+    }
+
+    private void TryServeNext()
+    {
+        if (_isServing || _patientAtCounter == null) return;
+        PatientController next = _patientAtCounter;
+        _patientAtCounter = null;
+        BeginServe(next);
+    }
+
+    private void BeginServe(PatientController patient)
+    {
+        _currentPatient = patient;
+        _isServing = true;
+        _currentServeTimer = 0f;
+        patient.AnimationController.PlayIdle();
+        progressFillImage.fillAmount = 0f;
+        _serveCoroutine = StartCoroutine(ServeCoroutine());
+    }
+
+    private void ResumeServe()
+    {
+        if (_currentPatient == null) return;
+        _isServing = true;
+        progressFillImage.fillAmount = _currentServeTimer / serveTime;
+        _lastReportedProgress = progressFillImage.fillAmount;
+        _serveTimerActive = true;
+    }
+
+    private void PauseServing()
+    {
+        _serveTimerActive = false;
+        _isServing = false;
+    }
+
+    private void Update()
+    {
+        if (_serveTimerActive && _currentPatient != null)
+        {
+            _currentServeTimer += Time.deltaTime;
+            float progress = Mathf.Min(_currentServeTimer / serveTime, 1f);
+            if (Mathf.Abs(progress - _lastReportedProgress) > 0.002f)
+            {
+                _lastReportedProgress = progress;
+                progressFillImage.fillAmount = progress;
+            }
+            if (_currentServeTimer >= serveTime)
+            {
+                FinishServe();
+            }
+        }
+    }
+
+    private void FinishServe()
+    {
+        _serveTimerActive = false;
+        progressFillImage.fillAmount = 0f;
+
+        _gm.audioManager.PlayServingSound();
+
+        PatientController served = _currentPatient;
+        _currentPatient = null;
+        _isServing = false;
+        _currentServeTimer = 0f;
+
+        receptionCashBundle.AddCashRow();
+        _gm.wallet.AddXP(WalletManager.XP_RECEPTION_SERVE);
+        _patientsServed++;
+        _gm.preDoctorWaiting.EnqueuePatient(served);
+
+        if (_patientsServed == 1)
+        {
+            patient2.GoToReceptionCounter(counterSpot);
+            if (_arrowFlow.currentState != ArrowFlowManager.FlowState.PointToReception)
+                _arrowFlow.GoToReceptionState();
+            if (!_playerInTrigger) _arrowFlow.Restore();
+        }
+        else if (_patientsServed >= 2)
+        {
+            if (_arrowFlow.currentState != ArrowFlowManager.FlowState.PointToCashBundle)
+                _arrowFlow.GoToCashBundleState();
+            _arrowFlow.Restore();
+            treatmentPanelController?.ShowStep();
+        }
+    }
+
+    private void ShowGreenCircle() { greenCircle.SetActive(true); whiteCircle.SetActive(false); }
+    private void ShowWhiteCircle() { greenCircle.SetActive(false); whiteCircle.SetActive(true); }
+}

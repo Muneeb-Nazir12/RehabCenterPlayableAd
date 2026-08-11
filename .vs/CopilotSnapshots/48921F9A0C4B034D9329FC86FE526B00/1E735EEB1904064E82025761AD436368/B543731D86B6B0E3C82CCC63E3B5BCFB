@@ -1,0 +1,163 @@
+﻿using System.Collections;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.Video;
+public class CharacterMovement : MonoBehaviour
+{
+    public PlayableDynamicJoystick joystick;
+    public CameraFollower playerCamera;
+    public Transform fpsCamPoint;
+    //public GameObject targetMarker;
+    CharacterController controller;
+    Animator playerAnimator;
+    Vector3 velocity;
+
+    public float moveSpeed;
+    public float rotationSpeed;
+    public float camSwitchingTime = 0.5f;
+    public bool canMove;
+    float camTransition = 0f;
+    bool isSwitchingCam;
+    bool displayMarker;
+    Transform markerTarget;
+    Vector3 lerpStartPos;
+    Quaternion lerpStartRot;
+    public bool IsMoving { get; private set; }
+
+    Vector3 switchTargetPos;
+    Quaternion switchTargetRot;
+    UnityAction camSwitchAction;
+    public Rigidbody rb;
+    public static CharacterMovement instance;
+
+    // Cached for allocation-free movement
+    private Vector3 _cachedMoveDirection;
+    private Vector3 _cachedTargetDirection;
+    void Awake()
+    {
+        instance = this;
+        // Initialize();
+    }
+    public void Initialize()
+    {
+        //rb = GetComponent<Rigidbody>();
+        // controller = GetComponent<CharacterController>();
+        EnablePlayerCamera(true);
+        EnableCameraFollow(true);
+        EnableMovement(true);
+        //targetMarker.SetActive(false);
+    }
+
+    void Update()
+    {
+        if (isSwitchingCam)
+        {
+            playerCamera.transform.position = Vector3.Lerp(lerpStartPos, switchTargetPos, camTransition);
+            playerCamera.transform.rotation = Quaternion.Slerp(lerpStartRot, switchTargetRot, camTransition);
+            camTransition += (Time.deltaTime / camSwitchingTime);
+            if (camTransition > 0.85f)
+            {
+                playerCamera.transform.position = switchTargetPos;
+                playerCamera.transform.rotation = switchTargetRot;
+                isSwitchingCam = false;
+                camTransition = 0f;
+                camSwitchAction?.Invoke();
+            }
+        }
+        //if (displayMarker && markerTarget != null)
+        //{
+        //    targetMarker.transform.LookAt(markerTarget);
+        //    Vector3 _angle = targetMarker.transform.eulerAngles;
+        //    _angle.x = 0f;
+        //    _angle.z = 0f;
+        //    targetMarker.transform.eulerAngles = _angle;
+        //}
+    }
+    private void FixedUpdate()
+    {
+        if (canMove)
+        {
+            Move();
+        }
+    }
+    void Move()
+    {
+        float horizontalInput = -1f * joystick.Horizontal;
+        float verticalInput = -1f * joystick.Vertical;
+
+        Vector3 moveDirection = new Vector3(horizontalInput, 0f, verticalInput).normalized;
+        Vector3 _targetPosition = transform.position + (moveDirection);
+        // controller.Move(moveDirection * moveSpeed * Time.deltaTime);
+
+        // if (moveDirection.sqrMagnitude <= 0 && playerAnimator != null)
+        // {
+        //     playerAnimator.SetInteger("move", 0);
+        //     return;
+        // }
+
+        rb.MovePosition(rb.position + moveDirection * moveSpeed * Time.deltaTime);
+        //transform.position = Vector3.Lerp(transform.position, _targetPosition, moveSpeed * Time.deltaTime);
+        
+        if (moveDirection.sqrMagnitude <= 0.01f
+            //&& playerAnimator != null
+            )
+        {
+            IsMoving = false;
+            return;
+        }
+        var targetDirection = Vector3.RotateTowards(transform.forward, moveDirection, rotationSpeed * Time.deltaTime, 0.0f);
+        transform.rotation = Quaternion.LookRotation(targetDirection);
+        IsMoving = true;
+    }
+    public void EnableMovement(bool _enable)
+    {
+        canMove = _enable;
+        if (!_enable)
+        {
+            joystick.SimulatePointerUp();
+        }
+    }
+    bool isRepositioning = false;
+    public IEnumerator UpdatePlayerPosition(Transform _target)
+    {
+        if (isRepositioning)
+            yield break;
+        isRepositioning = true;
+        EnableMovement(false);
+        yield return null;
+        transform.position = _target.position;
+        transform.rotation = _target.rotation;
+        yield return null;
+        isRepositioning = false;
+        EnableMovement(true);
+
+    }
+    public void SwitchCamMode(bool _switchToFps, UnityAction _completeAction)
+    {
+        EnableCameraFollow(false);
+        camSwitchAction = _completeAction;
+        if (_switchToFps)
+        {
+            switchTargetPos = fpsCamPoint.position;
+            switchTargetRot = fpsCamPoint.rotation;
+        }
+        else
+        {
+            (Vector3 _pos, Quaternion _rot) = playerCamera.GetCamPosition();
+            switchTargetPos = _pos;
+            switchTargetRot = _rot;
+        }
+        lerpStartPos = playerCamera.transform.position;
+        lerpStartRot = playerCamera.transform.rotation;
+        camTransition = 0f;
+        isSwitchingCam = true;
+    }
+    public void EnablePlayerCamera(bool _enable)
+    {
+        playerCamera.gameObject.SetActive(_enable);
+    }
+    public void EnableCameraFollow(bool _enable)
+    {
+        playerCamera.EnableFollowCam(_enable);
+    }
+}

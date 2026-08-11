@@ -1,0 +1,106 @@
+﻿using UnityEngine;
+using TMPro;
+using System.Text;
+
+public class WalletManager : MonoBehaviour
+{
+    public const int XP_RECEPTION_SERVE = 1;
+    public const int XP_DOCTOR_SERVE = 1;
+
+    [SerializeField] private TextMeshProUGUI xpText;
+    [SerializeField] private TextMeshProUGUI moneyText;
+    [SerializeField] private bool enableUIUpdates = true;
+
+    private int _currentXP;
+    private const int MaxXP = 20;
+    private float _currentMoney;
+
+    private int _displayedXP = -1;
+    private int _displayedMoney = -1;
+
+    private readonly StringBuilder _sb = new StringBuilder(16);
+    private int _updateFrame = -1;
+    private bool _xpDirty;
+    private bool _moneyDirty;
+
+    private void Start()
+    {
+        if (!enableUIUpdates) return;
+        UpdateXPUI();
+        UpdateMoneyUI();
+    }
+
+    public void AddXP(int amount)
+    {
+        _currentXP = Mathf.Min(_currentXP + amount, MaxXP);
+        _xpDirty = true;
+    }
+
+    public void AddMoney(float amount)
+    {
+        _currentMoney += amount;
+        _moneyDirty = true;
+
+        var af = GameManager.Instance?.arrowFlow;
+        if (af != null && af.currentState == ArrowFlowManager.FlowState.PointToCashBundle)
+            af.OnCashCollected();
+    }
+
+    public bool SpendMoney(float amount)
+    {
+        if (amount < 0.01f) return true;
+        if (_currentMoney + 0.01f < amount) return false;
+        _currentMoney = Mathf.Max(0f, _currentMoney - amount);
+        _moneyDirty = true;
+        return true;
+    }
+
+    public float GetMoney() => _currentMoney;
+
+    private void LateUpdate()
+    {
+        if (!enableUIUpdates) return;
+
+        // Batch UI updates per frame
+        int currentFrame = Time.frameCount;
+        if (currentFrame == _updateFrame) return;
+        _updateFrame = currentFrame;
+
+        if (_xpDirty)
+        {
+            _xpDirty = false;
+            UpdateXPUI();
+        }
+
+        if (_moneyDirty)
+        {
+            _moneyDirty = false;
+            UpdateMoneyUI();
+        }
+    }
+
+    private void UpdateXPUI()
+    {
+        if (_currentXP == _displayedXP) return;
+        _displayedXP = _currentXP;
+
+        _sb.Clear();
+        _sb.Append(_currentXP);
+        _sb.Append('/');
+        _sb.Append(MaxXP);
+        xpText.SetText(_sb);
+    }
+
+    private void UpdateMoneyUI()
+    {
+        int rounded = Mathf.RoundToInt(_currentMoney);
+        if (rounded == _displayedMoney) return;
+        _displayedMoney = rounded;
+
+        _sb.Clear();
+        _sb.Append('$');
+        _sb.Append(rounded);
+        moneyText.SetText(_sb);
+    }
+}
+}

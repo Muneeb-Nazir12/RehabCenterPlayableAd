@@ -1,0 +1,138 @@
+﻿using System.Collections;
+using UnityEngine;
+
+public class EmergencyTreatmentAreaManager : MonoBehaviour
+{
+    [SerializeField] private Transform player;
+    [SerializeField] private Collider areaTrigger;
+    [SerializeField] private GameObject capsulePanel;
+    [SerializeField] private float armProximityRadius = 2f;
+
+    [SerializeField] private ParticleSystem treatmentVFX;
+    [SerializeField] private Transform bedTarget;
+    [SerializeField] private float vfxYOffset = 1f;
+
+    private PatientController _assignedPatient;
+    public bool IsOccupied { get; private set; }
+    public bool playerInsideTrigger;
+
+    private bool _didSuppressArrow;
+    private float _armProximitySqr;
+
+    private Transform _vfxTransform;
+    private GameObject _playerGO;
+
+    private ArrowFlowManager ArrowFlow => GameManager.Instance?.arrowFlow;
+    private EmergencyRoomManager EmergencyRoom => GameManager.Instance?.emergencyRoom;
+    private MedicineDeliveryManager MedicineDelivery => GameManager.Instance?.medicineDelivery;
+    private PlayerMedicinePanel MedicinePanel => GameManager.Instance?.playerMedicinePanel;
+    private AudioManager Audio => GameManager.Instance?.audioManager;
+    private TutorialPanelController TutorialPanel => GameManager.Instance?.tutorialPanel;
+
+    private void Awake() => _armProximitySqr = armProximityRadius * armProximityRadius;
+
+    private void Start()
+    {
+        _vfxTransform = treatmentVFX.transform;
+        _playerGO = player.gameObject;
+
+        areaTrigger.enabled = false;
+        capsulePanel.SetActive(false);
+
+        treatmentVFX.Stop();
+        treatmentVFX.gameObject.SetActive(false);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!IsPlayer(other) || !IsOccupied || CapsuleManager.Count <= 0) return;
+        playerInsideTrigger = true;
+        SuppressArrow();
+        CompleteDelivery();
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (!IsPlayer(other)) return;
+        playerInsideTrigger = false;
+        RestoreArrow();
+    }
+
+    private void CompleteDelivery()
+    {
+        if (!IsOccupied) return;
+        playerInsideTrigger = false;
+        StartCoroutine(FinishAfterFrame());
+    }
+
+    private IEnumerator FinishAfterFrame()
+    {
+        yield return null;
+
+        capsulePanel.SetActive(false);
+
+        _vfxTransform.position = new Vector3(
+            bedTarget.position.x,
+            bedTarget.position.y + vfxYOffset,
+            bedTarget.position.z);
+        treatmentVFX.gameObject.SetActive(true);
+        treatmentVFX.Play();
+
+        Audio?.PlayTreatmentCompleteSound();
+        CapsuleManager.RemoveMedicine();
+        MedicinePanel?.HideAfterDelivery();
+
+        EmergencyRoom.OnCapsuleDelivered(_assignedPatient);
+        MedicineDelivery?.OnDeliveryComplete(_assignedPatient);
+
+        IsOccupied = false;
+        _assignedPatient = null;
+        areaTrigger.enabled = false;
+
+        TutorialPanel?.ShowStep();
+
+        RestoreArrow();
+    }
+
+    public void RegisterDelivery(PatientController patient)
+    {
+        _assignedPatient = patient;
+        IsOccupied = true;
+        _didSuppressArrow = false;
+        capsulePanel.SetActive(false);
+    }
+
+    public void ArmDelivery()
+    {
+        capsulePanel.SetActive(true);
+        areaTrigger.enabled = true;
+
+        if (CapsuleManager.Count <= 0) return;
+
+        Vector3 triggerPos = areaTrigger.transform.position;
+        Vector3 diff = player.position - triggerPos;
+        if (!playerInsideTrigger && diff.sqrMagnitude <= _armProximitySqr)
+        {
+            playerInsideTrigger = true;
+            SuppressArrow();
+            CompleteDelivery();
+        }
+    }
+
+    private void SuppressArrow()
+    {
+        if (_didSuppressArrow || !IsOccupied) return;
+        _didSuppressArrow = true;
+        ArrowFlow.HideTemporarily();
+    }
+
+    private void RestoreArrow()
+    {
+        if (!_didSuppressArrow) return;
+        _didSuppressArrow = false;
+        ArrowFlow.Restore();
+    }
+
+    private bool IsPlayer(Collider other) =>
+        other.gameObject == _playerGO || other.transform.root.gameObject == _playerGO;
+}

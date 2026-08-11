@@ -1,0 +1,238 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
+
+public class BuildingUnlockManager : MonoBehaviour
+{
+    [SerializeField] private BuildingAppearEffect buildingAppearEffect;
+    [SerializeField] private Transform cameraFocusPoint;   // still used, passed to Show()
+
+    [SerializeField] private float unlockCost = 200f;
+    [SerializeField] private float drainRatePerSecond = 50f;
+
+    [SerializeField] private GameObject unlockPanel;
+    [SerializeField] private TextMeshPro unlockCostText;
+    [SerializeField] private Image fillImage;
+
+    [SerializeField] private GameObject cashDropPrefab;
+    [SerializeField] private Transform cashSpawnPoint;
+    [SerializeField] private float cashDropSpeed = 2f;
+    [SerializeField] private float cashSpawnInterval = 0.25f;
+    [SerializeField] private int cashPoolSize = 5;
+
+    [SerializeField] private List<GameObject> objectsToHideOnUnlock;
+
+    [SerializeField] private GameObject greenCircle;
+    [SerializeField] private GameObject whiteCircle;
+
+    [SerializeField] private bool notifyPreDoctorWaiting = false;
+    [SerializeField] private bool notifyPreEmergencyWaiting = false;
+
+    // cameraFollower field removed — BuildingAppearEffect handles it now
+
+    public float UnlockCost => unlockCost;
+
+    private bool _isUnlocked;
+    private bool _isDraining;
+    private float _totalDrained;
+    private float _lastDisplayedRemaining = -1f;
+
+    private Coroutine _drainCoroutine;
+    private Coroutine _cashDropCoroutine;
+
+    private readonly List<GameObject> _cashPool = new List<GameObject>();
+    private WaitForSeconds _waitCashInterval;
+
+    private static GameManager GM => GameManager.Instance;
+
+    private void Awake()
+    {
+        unlockCostText.text = "";
+        fillImage.fillAmount = 0f;
+        _waitCashInterval = new WaitForSeconds(cashSpawnInterval);
+        InitCashPool();
+    }
+
+    private void Start()
+    {
+        unlockCostText.SetText("${0}", (int)unlockCost);
+        fillImage.fillAmount = 0f;
+    }
+
+    private void InitCashPool()
+    {
+        for (int i = 0; i < cashPoolSize; i++)
+        {
+            GameObject cash = Instantiate(cashDropPrefab, cashSpawnPoint.position, Quaternion.identity);
+            cash.SetActive(false);
+            _cashPool.Add(cash);
+        }
+    }
+
+    private GameObject GetPooledCash()
+    {
+        for (int i = 0; i < _cashPool.Count; i++)
+            if (!_cashPool[i].activeSelf) return _cashPool[i];
+        return null;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        ShowGreenCircle();
+        GM.arrowFlow.HideTemporarily();
+        StartDrain();
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        ShowWhiteCircle();
+        PauseDrain();
+        if (!_isUnlocked) GM.arrowFlow.Restore();
+    }
+
+    private void StartDrain()
+    {
+        if (_isDraining || _isUnlocked) return;
+
+        float money = GM.wallet.GetMoney();
+        if (money < 0.01f)
+        {
+            if (notifyPreEmergencyWaiting)
+            {
+                GM.arrowFlow.GoToCashBundleState();
+                GM.arrowFlow.Restore();
+                GM.arrowFlow.ShowCashBundleMessage();
+            }
+            return;
+        }
+
+        fillImage.fillAmount = _totalDrained / unlockCost;
+        UpdateCostText(_totalDrained);
+
+        _isDraining = true;
+        _drainCoroutine = StartCoroutine(DrainCoroutine());
+        _cashDropCoroutine = StartCoroutine(CashDropCoroutine());
+    }
+
+    private void PauseDrain()
+    {
+        if (!_isDraining) return;
+        _isDraining = false;
+        if (_drainCoroutine != null) { StopCoroutine(_drainCoroutine); _drainCoroutine = null; }
+        if (_cashDropCoroutine != null) { StopCoroutine(_cashDropCoroutine); _cashDropCoroutine = null; }
+        HideAllPooledCash();
+    }
+
+    private IEnumerator DrainCoroutine()
+    {
+        while (_totalDrained < unlockCost)
+        {
+            float needed = Mathf.Min(drainRatePerSecond * Time.deltaTime, unlockCost - _totalDrained);
+
+            if (!GM.wallet.SpendMoney(needed))
+            {
+                float remaining = GM.wallet.GetMoney();
+                if (remaining >= 0.01f && GM.wallet.SpendMoney(remaining))
+                    _totalDrained += remaining;
+                else
+                {
+                    PauseDrain();
+                    yield break;
+                }
+            }
+            else
+            {
+                _totalDrained += needed;
+            }
+
+            fillImage.fillAmount = _totalDrained / unlockCost;
+            UpdateCostText(_totalDrained);
+            yield return null;
+        }
+
+        fillImage.fillAmount = 1f;
+        _isDraining = false;
+
+        if (_cashDropCoroutine != null) { StopCoroutine(_cashDropCoroutine); _cashDropCoroutine = null; }
+        HideAllPooledCash();
+        UnlockBuilding();
+    }
+
+    private IEnumerator CashDropCoroutine()
+    {
+        while (_isDraining)
+        {
+            GameObject cash = GetPooledCash();
+            if (cash != null)
+            {
+                Vector3 spawnPos = cashSpawnPoint.position;
+                spawnPos.y = 2f;
+                cash.transform.position = spawnPos;
+                cash.SetActive(true);
+                StartCoroutine(MoveCashDown(cash));
+            }
+            yield return _waitCashInterval;
+        }
+    }
+
+    private IEnumerator MoveCashDown(GameObject cash)
+    {
+        const float endY = -1f;
+        float spawnX = cashSpawnPoint.position.x;
+        float spawnZ = cashSpawnPoint.position.z;
+
+        while (cash.activeSelf)
+        {
+            float newY = Mathf.MoveTowards(cash.transform.position.y, endY, cashDropSpeed * Time.deltaTime);
+            cash.transform.position = new Vector3(spawnX, newY, spawnZ);
+            if (Mathf.Abs(newY - endY) < 0.001f) { cash.SetActive(false); yield break; }
+            yield return null;
+        }
+    }
+
+    private void HideAllPooledCash()
+    {
+        for (int i = 0; i < _cashPool.Count; i++) _cashPool[i].SetActive(false);
+    }
+
+    private void UpdateCostText(float drained)
+    {
+        float remaining = Mathf.Max(0f, unlockCost - drained);
+        float rounded = Mathf.Floor(remaining);
+        if (rounded != _lastDisplayedRemaining)
+        {
+            _lastDisplayedRemaining = rounded;
+            unlockCostText.SetText("${0}", (int)rounded);
+        }
+    }
+
+    private void UnlockBuilding()
+    {
+        if (_isUnlocked) return;
+        _isUnlocked = true;
+
+        GM.audioManager.PlayUnlockSound();
+        unlockPanel.SetActive(false);
+        buildingAppearEffect.Show(cameraFocusPoint);  
+
+        for (int i = 0; i < objectsToHideOnUnlock.Count; i++)
+            objectsToHideOnUnlock[i]?.SetActive(false);
+
+        ShowWhiteCircle();
+        GM.arrowFlow.Restore();
+
+        if (notifyPreDoctorWaiting)
+        {
+            GM.arrowFlow.OnDoctorRoomUnlocked();
+            GM.preDoctorWaiting.OnBuildingUnlocked();
+        }
+
+        if (notifyPreEmergencyWaiting)
+            GM.preEmergencyWaiting.OnBuildingUnlocked();
+    }
+
+    private void ShowGreenCircle() { greenCircle.SetActive(true); whiteCircle.SetActive(false); }
+    private void ShowWhiteCircle() { greenCircle.SetActive(false); whiteCircle.SetActive(true); }
+}

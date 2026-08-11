@@ -1,0 +1,5 @@
+sceneSetups:
+- path: Assets/Rehab Centre Playable Ad/1-Scene/Rehab Centre Playable Ad.unity
+  isLoaded: 1
+  isActive: 1
+  isSubScene: 0

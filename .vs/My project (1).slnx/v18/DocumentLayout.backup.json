@@ -1,0 +1,262 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\hello\\My project (1)\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\hello\\my project (1)\\assets\\scripts\\firstpatientmodevariables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\firstpatientmodevariables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\hello\\my project (1)\\assets\\scripts\\medicinemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\medicinemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\hello\\my project (1)\\assets\\scripts\\cashbundle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\cashbundle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\hello\\my project (1)\\assets\\scripts\\capsulecountermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\capsulecountermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\hello\\my project (1)\\assets\\scripts\\patientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\patientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\hello\\my project (1)\\assets\\scripts\\treatmentareamanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\treatmentareamanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\hello\\my project (1)\\assets\\scripts\\playermedicalpanel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playermedicalpanel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\hello\\my project (1)\\assets\\scripts\\doctorcountermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\doctorcountermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\hello\\my project (1)\\assets\\scripts\\audiomanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\audiomanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\hello\\my project (1)\\assets\\scripts\\receptioncountermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\receptioncountermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\hello\\my project (1)\\assets\\scripts\\messagemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\messagemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\hello\\my project (1)\\assets\\scripts\\walletmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\walletmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\hello\\my project (1)\\assets\\scripts\\playeranimationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playeranimationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\hello\\my project (1)\\assets\\scripts\\gamecompletionmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\gamecompletionmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\hello\\my project (1)\\assets\\scripts\\cashspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\cashspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FirstPatientModeVariables.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\FirstPatientModeVariables.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\FirstPatientModeVariables.cs",
+              "ToolTip": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\FirstPatientModeVariables.cs",
+              "RelativeToolTip": "Assets\\Scripts\\FirstPatientModeVariables.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-17T07:49:39.623Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AudioManager.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\AudioManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\AudioManager.cs",
+              "ToolTip": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\AudioManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\AudioManager.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAQwEsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-16T12:16:25.494Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MedicineManager.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\MedicineManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\MedicineManager.cs",
+              "ToolTip": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\MedicineManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\MedicineManager.cs",
+              "ViewState": "AgIAAIkAAAAAAAAAAAA8wJIAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-16T12:15:04.903Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PatientController.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\PatientController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PatientController.cs",
+              "ToolTip": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\PatientController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PatientController.cs",
+              "ViewState": "AgIAALcAAAAAAAAAAIA4wLwAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-16T12:12:05.428Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "CashSpawner.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\CashSpawner.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\CashSpawner.cs",
+              "ToolTip": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\CashSpawner.cs",
+              "RelativeToolTip": "Assets\\Scripts\\CashSpawner.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-16T10:13:54.311Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "WalletManager.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\WalletManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\WalletManager.cs",
+              "ToolTip": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\WalletManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\WalletManager.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAcwDUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-16T09:48:02.186Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "MessageManager.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\MessageManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\MessageManager.cs",
+              "ToolTip": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\MessageManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\MessageManager.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAgwDEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-16T09:22:44.433Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "GameCompletionManager.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\GameCompletionManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\GameCompletionManager.cs",
+              "ToolTip": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\GameCompletionManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\GameCompletionManager.cs",
+              "ViewState": "AgIAAFAAAAAAAAAAAAAuwGMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-16T06:50:58.986Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "PlayerAnimationController.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\PlayerAnimationController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerAnimationController.cs",
+              "ToolTip": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\PlayerAnimationController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PlayerAnimationController.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAAwE8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-15T06:56:55.671Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PlayerMedicalPanel.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\PlayerMedicalPanel.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerMedicalPanel.cs",
+              "ToolTip": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\PlayerMedicalPanel.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PlayerMedicalPanel.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAowDMAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-15T05:29:22.207Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "TreatmentAreaManager.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\TreatmentAreaManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\TreatmentAreaManager.cs",
+              "ToolTip": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\TreatmentAreaManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\TreatmentAreaManager.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAgwA4AAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-16T11:25:15.022Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ReceptionCounterManager.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\ReceptionCounterManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\ReceptionCounterManager.cs",
+              "ToolTip": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\ReceptionCounterManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\ReceptionCounterManager.cs",
+              "ViewState": "AgIAADoBAAAAAAAAAAAQwEwBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-13T11:49:53.67Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DoctorCounterManager.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\DoctorCounterManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\DoctorCounterManager.cs",
+              "ToolTip": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\DoctorCounterManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\DoctorCounterManager.cs",
+              "ViewState": "AgIAAHIBAAAAAAAAAAAYwIABAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-13T11:49:18.166Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CashBundle.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\CashBundle.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\CashBundle.cs",
+              "ToolTip": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\CashBundle.cs",
+              "RelativeToolTip": "Assets\\Scripts\\CashBundle.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAAADYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-16T09:41:25.515Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CapsuleCounterManager.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\CapsuleCounterManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\CapsuleCounterManager.cs",
+              "ToolTip": "C:\\Users\\hello\\My project (1)\\Assets\\Scripts\\CapsuleCounterManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\CapsuleCounterManager.cs",
+              "ViewState": "AgIAAMoAAAAAAAAAAAAcwLUAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-13T11:51:58.493Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

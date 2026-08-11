@@ -1,0 +1,44 @@
+﻿using UnityEngine;
+
+public class DoorOpen : MonoBehaviour
+{
+    public GameObject doorObject;
+    public float rotationAngle = -90f;
+    public Collider doorObjectCollider;
+
+    private Quaternion _closedRotation;
+    private Quaternion _openRotation;
+    private int _peopleInZone;
+    private bool _isDoorOpen;
+
+    private void Awake()
+    {
+        _closedRotation = doorObject.transform.localRotation;
+        _openRotation = _closedRotation * Quaternion.Euler(0f, rotationAngle, 0f);
+        _isDoorOpen = false;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        _peopleInZone++;
+        if (_peopleInZone == 1 && !_isDoorOpen)
+        {
+            _isDoorOpen = true;
+            doorObject.transform.localRotation = _openRotation;
+            if (doorObjectCollider != null)
+                doorObjectCollider.enabled = false;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        _peopleInZone = Mathf.Max(0, _peopleInZone - 1);
+        if (_peopleInZone == 0 && _isDoorOpen)
+        {
+            _isDoorOpen = false;
+            doorObject.transform.localRotation = _closedRotation;
+            if (doorObjectCollider != null)
+                doorObjectCollider.enabled = true;
+        }
+    }
+}

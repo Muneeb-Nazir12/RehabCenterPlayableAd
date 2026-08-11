@@ -1,0 +1,48 @@
+{
+  "ignores": [],
+  "groups": [
+    [
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/ArrowFlowManager.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/BuildingUnlockManager.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/DoctorCounterManager.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/GameManager.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/CapsuleCounterManager.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/EmergencyRoomManager.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/EmergencyTreatmentAreaManager.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/MedicineManager.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/TreatmentAreaManager.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/PatientController.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/PreDoctorWaitingManager.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/ReceptionManager.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/CashBundle.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/AudioManager.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/WalletManager.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/TutorialPanelController.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/PatientAnimationController.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/PreEmergencyWaitingManager.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/PlayerAnimationController.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/CharacterMovement.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/FootStepParticle.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/PlayableDynamicJoystick.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/CameraFollower.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/PlayerMedicalPanel.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/GameCompletionManager.cs",
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/BuildingAppearEffect.cs"
+    ],
+    [
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/DoorOpen.cs"
+    ],
+    [
+      "C:/Users/Muneeb Nazir/Downloads/RehabAdProject/RehabAdProject/LunaTemp/stage3/processed-scripts/Assets/Scripts/RoomManager.cs"
+    ],
+    [
+      "C:/Users/Muneeb Nazir/Downloads/7.2.0/pipeline/templates/LunaCompiler/Scripts/Properties/AssemblyInfo.cs"
+    ],
+    [
+      "C:/Users/Muneeb Nazir/Downloads/7.2.0/pipeline/templates/LunaCompiler/Scripts/Sources/OtherDummyScript.cs"
+    ],
+    [
+      "C:/Users/Muneeb Nazir/Downloads/7.2.0/pipeline/templates/LunaCompiler/Scripts/obj/Debug/.NETFramework,Version=v4.7.AssemblyAttributes.cs"
+    ]
+  ]
+}

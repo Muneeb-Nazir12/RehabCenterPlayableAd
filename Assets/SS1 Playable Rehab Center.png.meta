@@ -1,0 +1,885 @@
+fileFormatVersion: 2
+guid: f98a1911eb97e814293fa6f5871638f2
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_0
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 914
+        width: 298
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d9a35ca94ccd464a9fca14f45d8ac23
+      internalID: 1747880210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_1
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 852
+        width: 162
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90d995b6d05c9a34da5481f8232fe422
+      internalID: -2081030653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_2
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 917
+        width: 300
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcb9929aeb44bf941b0024c1627c697e
+      internalID: 1538471604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_3
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 861
+        width: 123
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fa7e831a7b932a488f205a42cb88f5c
+      internalID: -1561146112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_4
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 861
+        width: 37
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65958557f41d78745bfdbe504cd49d99
+      internalID: 756963340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_5
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 843
+        width: 65
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5caa86286d8fab042a953ed7cf516c39
+      internalID: -428607287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_6
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 786
+        width: 69
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f80becee457942c4da7af38e4cb2e435
+      internalID: -258063094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_7
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 869
+        width: 51
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12db387c669ef154b9c3bb3a0a8a2e28
+      internalID: 1235400036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_8
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 863
+        width: 44
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d04de421a5432704aa46c197e0efad42
+      internalID: 876754007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_9
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 865
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 514bc9a92e0636b48991e5717bab558a
+      internalID: 835743412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_10
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 864
+        width: 47
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9da72c13c22ddfd428ab2ab2c0e5649c
+      internalID: -1294862297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_11
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 873
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a62a43c849ddb74f8eccf05081b5fc5
+      internalID: 1284275079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_14
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 785
+        width: 58
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a084360ffb9bd6489f1464f2db97c44
+      internalID: -1925162536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_15
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 842
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a14fca6dcbd0026408d11ac6f2437888
+      internalID: -5284943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_16
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 766
+        width: 95
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f85729b2dbd3ce4eb45a46562cc9671
+      internalID: -2002352790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_17
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 766
+        width: 95
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf8a015d186a4c94093d99bde253c4ba
+      internalID: -1147368693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_20
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 719
+        width: 58
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a06d9378016ad9f40b91a96eb0128273
+      internalID: -1296336103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_21
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 722
+        width: 60
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83bf8cf78ec0ca4469e1c77690c02e4e
+      internalID: -1714270809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_22
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 664
+        width: 96
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0571e56249bdf442ad2257f42c47d2e
+      internalID: 1270558541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_23
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 670
+        width: 90
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f862aab687726ec4ab585f7668ece731
+      internalID: 750120327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_26
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 655
+        width: 54
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 251ad0e3d65516641a301b6055624465
+      internalID: -951003609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_27
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 646
+        width: 77
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19a69b4475b5ef24b837400aa6cc8c3d
+      internalID: -2040311777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_30
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 598
+        width: 39
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 577dec7019adf154bbd416c4e98e11b5
+      internalID: 225737473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_31
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 589
+        width: 47
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 917030bd1774065468c47cc3052f1a00
+      internalID: 1801167466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_32
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 634
+        width: 167
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f976529e4e3c6fc47a1c209b3319eb95
+      internalID: 598784527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_33
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 584
+        width: 66
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 369b34ffd272ae0419423d05b4c8dd48
+      internalID: -2141201572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_34
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 591
+        width: 148
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac94f4ff01c3a584ebe16081fefc2bed
+      internalID: -201162901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_35
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 2
+        width: 312
+        height: 543
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b0f0280cee77ef44abd319ca12bbd46
+      internalID: 1275405769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_36
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 542
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee5a9dad71269de48b8634e8ca69b491
+      internalID: 455508381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_37
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 537
+        width: 45
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ac752c5fb0ca17409c7d1e4bb1929cd
+      internalID: 46302374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_12
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 730
+        width: 115
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60bab1d0660e28540956f1b7d36e66fd
+      internalID: -1187953531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS1 Playable Rehab Center_13
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 612
+        width: 113
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61285e71be7b00e458f8009e21d3e0c3
+      internalID: 1566722550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1783136db4f130a438653120d226cc87
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SS1 Playable Rehab Center_0: 1747880210
+      SS1 Playable Rehab Center_1: -2081030653
+      SS1 Playable Rehab Center_10: -1294862297
+      SS1 Playable Rehab Center_11: 1284275079
+      SS1 Playable Rehab Center_12: -1187953531
+      SS1 Playable Rehab Center_13: 1566722550
+      SS1 Playable Rehab Center_14: -1925162536
+      SS1 Playable Rehab Center_15: -5284943
+      SS1 Playable Rehab Center_16: -2002352790
+      SS1 Playable Rehab Center_17: -1147368693
+      SS1 Playable Rehab Center_18: 1305019911
+      SS1 Playable Rehab Center_19: 1361382182
+      SS1 Playable Rehab Center_2: 1538471604
+      SS1 Playable Rehab Center_20: -1296336103
+      SS1 Playable Rehab Center_21: -1714270809
+      SS1 Playable Rehab Center_22: 1270558541
+      SS1 Playable Rehab Center_23: 750120327
+      SS1 Playable Rehab Center_24: 73772292
+      SS1 Playable Rehab Center_25: -1167527424
+      SS1 Playable Rehab Center_26: -951003609
+      SS1 Playable Rehab Center_27: -2040311777
+      SS1 Playable Rehab Center_28: -1740665648
+      SS1 Playable Rehab Center_29: -1135075913
+      SS1 Playable Rehab Center_3: -1561146112
+      SS1 Playable Rehab Center_30: 225737473
+      SS1 Playable Rehab Center_31: 1801167466
+      SS1 Playable Rehab Center_32: 598784527
+      SS1 Playable Rehab Center_33: -2141201572
+      SS1 Playable Rehab Center_34: -201162901
+      SS1 Playable Rehab Center_35: 1275405769
+      SS1 Playable Rehab Center_36: 455508381
+      SS1 Playable Rehab Center_37: 46302374
+      SS1 Playable Rehab Center_4: 756963340
+      SS1 Playable Rehab Center_5: -428607287
+      SS1 Playable Rehab Center_6: -258063094
+      SS1 Playable Rehab Center_7: 1235400036
+      SS1 Playable Rehab Center_8: 876754007
+      SS1 Playable Rehab Center_9: 835743412
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,57 @@
+﻿using UnityEngine;
+
+public class AudioManager : MonoBehaviour
+{
+    [SerializeField] private AudioSource bgmSource;
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private bool enableAudio = true;
+
+    [SerializeField] private AudioClip bgmClip;
+    [SerializeField] private AudioClip cashCollectClip;
+    [SerializeField] private AudioClip servingClip;
+    [SerializeField] private AudioClip unlockClip;
+    [SerializeField] private AudioClip treatmentCompleteClip;
+
+    private void Start()
+    {
+        if (!enableAudio)
+        {
+            bgmSource.gameObject.SetActive(false);
+            sfxSource.gameObject.SetActive(false);
+            return;
+        }
+        if (bgmSource != null && bgmClip != null)
+            bgmSource.Play();
+    }
+
+    public void PlayCashCollectSound()
+    {
+        if (enableAudio && sfxSource != null && cashCollectClip != null)
+            sfxSource.PlayOneShot(cashCollectClip);
+    }
+
+    public void PlayServingSound()
+    {
+        if (enableAudio && sfxSource != null && servingClip != null)
+            sfxSource.PlayOneShot(servingClip);
+    }
+
+    public void PlayUnlockSound()
+    {
+        if (enableAudio && sfxSource != null && unlockClip != null)
+            sfxSource.PlayOneShot(unlockClip);
+    }
+
+    public void PlayTreatmentCompleteSound()
+    {
+        if (enableAudio && sfxSource != null && treatmentCompleteClip != null)
+            sfxSource.PlayOneShot(treatmentCompleteClip);
+    }
+
+    public void SetAudioEnabled(bool enabled)
+    {
+        enableAudio = enabled;
+        if (bgmSource != null) bgmSource.gameObject.SetActive(enabled);
+        if (sfxSource != null) sfxSource.gameObject.SetActive(enabled);
+    }
+}

@@ -1,0 +1,470 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\gamecompletionmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\gamecompletionmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\patientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\patientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\emergencytreatmentareamanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\emergencytreatmentareamanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\capsulecountermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\capsulecountermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\walletmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\walletmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\roommanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\roommanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\receptionmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\receptionmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\preemergencywaitingmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\preemergencywaitingmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\predoctorwaitingmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\predoctorwaitingmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\playermedicalpanel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playermedicalpanel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\playeranimationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playeranimationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\patientanimationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\patientanimationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\medicinemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\medicinemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\emergencyroommanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\emergencyroommanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\dooropen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\dooropen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\doctorcountermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\doctorcountermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\cashbundle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\cashbundle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\camerafollower.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\camerafollower.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\buildingunlockmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\buildingunlockmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\buildingappeareffect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\buildingappeareffect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\audiomanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\audiomanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\tutorialpanelcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\tutorialpanelcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\treatmentareamanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\treatmentareamanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\playabledynamicjoystick.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playabledynamicjoystick.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\footstepparticle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\footstepparticle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\charactermovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\charactermovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\muneeb nazir\\downloads\\rehabadproject\\rehabadproject\\assets\\scripts\\arrowflowmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\arrowflowmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 251,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 17,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "WalletManager.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\WalletManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\WalletManager.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\WalletManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\WalletManager.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAcwFAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T10:18:11.963Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "RoomManager.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\RoomManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\RoomManager.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\RoomManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\RoomManager.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAcwEwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T10:18:01.447Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PreEmergencyWaitingManager.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\PreEmergencyWaitingManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PreEmergencyWaitingManager.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\PreEmergencyWaitingManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PreEmergencyWaitingManager.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAowGAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T10:17:39.716Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "PlayerMedicalPanel.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\PlayerMedicalPanel.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerMedicalPanel.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\PlayerMedicalPanel.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PlayerMedicalPanel.cs",
+              "ViewState": "AgIAAHkAAAAAAAAAAAAcwI8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T10:17:17.078Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "CashBundle.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\CashBundle.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\CashBundle.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\CashBundle.cs",
+              "RelativeToolTip": "Assets\\Scripts\\CashBundle.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAcwDAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T10:14:52.431Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CapsuleCounterManager.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\CapsuleCounterManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\CapsuleCounterManager.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\CapsuleCounterManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\CapsuleCounterManager.cs",
+              "ViewState": "AgIAAKEAAAAAAAAAAAAcwLIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T10:14:42.528Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "BuildingAppearEffect.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\BuildingAppearEffect.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\BuildingAppearEffect.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\BuildingAppearEffect.cs",
+              "RelativeToolTip": "Assets\\Scripts\\BuildingAppearEffect.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAswCsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T10:13:56.765Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "AudioManager.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\AudioManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\AudioManager.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\AudioManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\AudioManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T10:08:00.674Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "TreatmentAreaManager.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\TreatmentAreaManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\TreatmentAreaManager.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\TreatmentAreaManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\TreatmentAreaManager.cs",
+              "ViewState": "AgIAAJUAAAAAAAAAAAAmwKcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T10:07:32.49Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "PlayableDynamicJoystick.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\PlayableDynamicJoystick.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PlayableDynamicJoystick.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\PlayableDynamicJoystick.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PlayableDynamicJoystick.cs",
+              "ViewState": "AgIAAH8AAAAAAAAAAAAUwJgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T10:07:08.557Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "FootStepParticle.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\FootStepParticle.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\FootStepParticle.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\FootStepParticle.cs",
+              "RelativeToolTip": "Assets\\Scripts\\FootStepParticle.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAowBwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T10:06:29.374Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "MedicineManager.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\MedicineManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\MedicineManager.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\MedicineManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\MedicineManager.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAYwB8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T09:30:09.289Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "DoorOpen.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\DoorOpen.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\DoorOpen.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\DoorOpen.cs",
+              "RelativeToolTip": "Assets\\Scripts\\DoorOpen.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAYwBoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T05:51:46.932Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "CameraFollower.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\CameraFollower.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\CameraFollower.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\CameraFollower.cs",
+              "RelativeToolTip": "Assets\\Scripts\\CameraFollower.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAmwEcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T05:15:13.377Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "GameManager.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\GameManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\GameManager.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\GameManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\GameManager.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAYwC8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T11:43:58.82Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "TutorialPanelController.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\TutorialPanelController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\TutorialPanelController.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\TutorialPanelController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\TutorialPanelController.cs",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAmwHIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T11:42:51.037Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "PreDoctorWaitingManager.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\PreDoctorWaitingManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PreDoctorWaitingManager.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\PreDoctorWaitingManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PreDoctorWaitingManager.cs",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAYwHoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:44:30.621Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GameCompletionManager.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\GameCompletionManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\GameCompletionManager.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\GameCompletionManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\GameCompletionManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T09:55:54.12Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "EmergencyRoomManager.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\EmergencyRoomManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\EmergencyRoomManager.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\EmergencyRoomManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\EmergencyRoomManager.cs",
+              "ViewState": "AgIAAHYAAAAAAAAAAAAYwIwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:18:32.339Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "CharacterMovement.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\CharacterMovement.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\CharacterMovement.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\CharacterMovement.cs",
+              "RelativeToolTip": "Assets\\Scripts\\CharacterMovement.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAmwFYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T07:16:11.648Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PatientController.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\PatientController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PatientController.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\PatientController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PatientController.cs",
+              "ViewState": "AgIAAKAAAAAAAAAAAAASwLIAAABOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:18:09.244Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "EmergencyTreatmentAreaManager.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\EmergencyTreatmentAreaManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\EmergencyTreatmentAreaManager.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\EmergencyTreatmentAreaManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\EmergencyTreatmentAreaManager.cs",
+              "ViewState": "AgIAAIoAAAAAAAAAAAAYwKgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T04:55:41.952Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "PatientAnimationController.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\PatientAnimationController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PatientAnimationController.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\PatientAnimationController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PatientAnimationController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAYwCAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:15:53.067Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ReceptionManager.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\ReceptionManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\ReceptionManager.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\ReceptionManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\ReceptionManager.cs",
+              "ViewState": "AgIAAIgAAAAAAAAAAAAYwKgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:15:28.703Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "PlayerAnimationController.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\PlayerAnimationController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerAnimationController.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\PlayerAnimationController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PlayerAnimationController.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAA4wE8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T07:18:11.922Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "DoctorCounterManager.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\DoctorCounterManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\DoctorCounterManager.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\DoctorCounterManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\DoctorCounterManager.cs",
+              "ViewState": "AgIAAA0BAAAAAAAAAAAYwCQBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T05:46:31.745Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "BuildingUnlockManager.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\BuildingUnlockManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\BuildingUnlockManager.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\BuildingUnlockManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\BuildingUnlockManager.cs",
+              "ViewState": "AgIAAAEBAAAAAAAAAAAowB8BAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T05:36:19.681Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ArrowFlowManager.cs",
+              "DocumentMoniker": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\ArrowFlowManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\ArrowFlowManager.cs",
+              "ToolTip": "C:\\Users\\Muneeb Nazir\\Downloads\\RehabAdProject\\RehabAdProject\\Assets\\Scripts\\ArrowFlowManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\ArrowFlowManager.cs",
+              "ViewState": "AgIAANsAAAAAAAAAAAAowPMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-06T14:38:03.102Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

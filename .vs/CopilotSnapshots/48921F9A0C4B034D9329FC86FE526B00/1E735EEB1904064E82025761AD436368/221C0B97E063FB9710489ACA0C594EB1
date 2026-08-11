@@ -1,0 +1,255 @@
+﻿using System;
+using UnityEngine;
+using TMPro;
+
+public class ArrowFlowManager : MonoBehaviour
+{
+    public enum FlowState
+    {
+        PointToReception,
+        PointToCashBundle,
+        PointToUnlockPoint,
+        PointToDoctorRoom,
+        PointToCapsuleCounter,
+        PointToTreatmentChair,
+        PointToEmergencyUnlockPoint,
+        PointToEmergencyBed,
+        PointToEmergencyCapsule,
+        Done
+    }
+
+    public FlowState currentState = FlowState.PointToReception;
+    public event Action<FlowState> OnFlowStateChanged;
+
+    [Header("Arrow")]
+    public GameObject arrowObject;
+    public Transform playerTransform;
+    public float distanceFromPlayer = 1.5f;
+    public float heightOffset = 0.2f;
+    public float modelRotationOffsetY = 0f;
+    [SerializeField] private Renderer arrowRenderer;
+
+    [SerializeField] private TextMeshProUGUI messageText;
+
+    [Header("Targets")]
+    public Transform receptionTarget;
+    public Transform cashBundleTarget;
+    public Transform unlockPointTarget;
+    public Transform emergencyUnlockPointTarget;
+    public Transform doctorRoomTarget;
+    public Transform capsuleCounterTarget;
+    public Transform emergencyCapsuleTarget;
+    public Transform emergencyBedTarget;
+
+    [HideInInspector] public Transform activeTreatmentChairTarget;
+
+    private bool _doctorRoomUnlocked;
+    private int _suppressCount;
+    private Transform _trackedTarget;
+    private bool _hasCustomCashTarget;
+
+    // Cached values to eliminate per-frame allocations
+    private Vector3 _cachedDirection;
+    private Vector3 _cachedDir;
+    private Vector3 _cachedPosition;
+    private static readonly Vector3 ZeroY = Vector3.zero;
+
+    private static readonly string[] Messages =
+    {
+        "Serve 2 Patients at Reception",    
+        "Collect Cash!",               
+        "Unlock the Doctor Room!",        
+        "Serve Patients at Doctor Counter",   
+        "Pick up the Capsule!",               
+        "Deliver Medicine to Patient!",        
+        "Unlock the Emergency Room!",              
+        "Deliver Medicine to Emergency Patient!",  
+        "Pick up Emergency Capsule!",
+        ""                                       
+    };
+    private string _currentMessage = "";
+    private bool _arrowVisible;
+
+    private static readonly Vector3 Up = Vector3.up;
+
+    private void Start()
+    {
+        if (arrowObject != null) arrowObject.SetActive(true);
+        if (arrowRenderer != null) arrowRenderer.enabled = false;
+        _arrowVisible = false;
+
+        TransitionTo(FlowState.PointToReception);
+    }
+
+    private void LateUpdate()
+    {
+        if (!_arrowVisible || _trackedTarget == null) return;
+
+        Vector3 direction = _trackedTarget.position - playerTransform.position;
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude > 0.01f)
+        {
+            Vector3 dir = direction.normalized;
+            float yAngle = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg;
+
+            arrowObject.transform.position = playerTransform.position
+                                           + dir * distanceFromPlayer
+                                           + Up * heightOffset;
+
+            arrowObject.transform.rotation = Quaternion.Euler(90f, yAngle + modelRotationOffsetY, 180f);
+        }
+    }
+
+    public void HideTemporarily()
+    {
+        _suppressCount++;
+        HideArrowVisual();
+    }
+
+    public void Restore()
+    {
+        _suppressCount = Mathf.Max(0, _suppressCount - 1);
+        if (_suppressCount == 0) RefreshArrow();
+    }
+
+    public void ForceRestore()
+    {
+        _suppressCount = 0;
+        RefreshArrow();
+    }
+
+    public void SetDoctorCashBundleTarget(Transform doctorCashTarget)
+    {
+        _hasCustomCashTarget = true;
+        currentState = FlowState.PointToCashBundle;
+        _trackedTarget = doctorCashTarget;
+        RefreshArrow();
+        ShowMessage("Collect Cash!");
+        OnFlowStateChanged?.Invoke(FlowState.PointToCashBundle);
+    }
+
+    public void OnCashCollected()
+    {
+        if (currentState != FlowState.PointToCashBundle) return;
+        _hasCustomCashTarget = false;
+
+        if (_doctorRoomUnlocked)
+            TransitionTo(FlowState.PointToEmergencyUnlockPoint);
+        else
+            TransitionTo(FlowState.PointToUnlockPoint);
+    }
+
+    public void OnDoctorRoomUnlocked()
+    {
+        if (_doctorRoomUnlocked) return;
+        _doctorRoomUnlocked = true;
+        TransitionTo(FlowState.PointToDoctorRoom);
+    }
+
+    public void GoToReceptionState() => TransitionTo(FlowState.PointToReception);
+    public void GoToDoctorRoomState() => TransitionTo(FlowState.PointToDoctorRoom);
+    public void GoToCashBundleState() => TransitionTo(FlowState.PointToCashBundle);
+    public void GoToCapsuleCounterState() => TransitionTo(FlowState.PointToCapsuleCounter);
+    public void GoToTreatmentChairState() => TransitionTo(FlowState.PointToTreatmentChair);
+    public void GoToEmergencyUnlockPointState() => TransitionTo(FlowState.PointToEmergencyUnlockPoint);
+    public void GoToEmergencyBedState() => TransitionTo(FlowState.PointToEmergencyBed);
+    public void GoToEmergencyCapsuleState() => TransitionTo(FlowState.PointToEmergencyCapsule);
+    public void GoToDoneState() => TransitionTo(FlowState.Done);
+
+    public void ShowMessage(FlowState state)
+    {
+        if ((int)state >= Messages.Length) return;
+        string msg = Messages[(int)state];
+        if (msg == _currentMessage) return;
+        _currentMessage = msg;
+        messageText.SetText(msg);
+    }
+
+    public void ShowMessage(string text)
+    {
+        if (text == _currentMessage) return;
+        _currentMessage = text;
+        messageText.SetText(text);
+    }
+
+    public void ShowReceptionMessage() => ShowMessage(FlowState.PointToReception);
+    public void ShowCashBundleMessage() => ShowMessage(FlowState.PointToCashBundle);
+    public void ShowDoctorRoomMessage() => ShowMessage(FlowState.PointToDoctorRoom);
+    public void ShowCapsuleCounterMessage() => ShowMessage(FlowState.PointToCapsuleCounter);
+    public void ShowTreatmentChairMessage() => ShowMessage(FlowState.PointToTreatmentChair);
+    public void ShowEmergencyUnlockPointMessage() => ShowMessage(FlowState.PointToEmergencyUnlockPoint);
+    public void ShowEmergencyBedMessage() => ShowMessage(FlowState.PointToEmergencyBed);
+    public void ShowEmergencyCapsuleMessage() => ShowMessage(FlowState.PointToEmergencyCapsule);
+
+    public string GetMessageForState(FlowState state)
+    {
+        int i = (int)state;
+        return i < Messages.Length ? Messages[i] : "";
+    }
+
+    private void TransitionTo(FlowState newState)
+    {
+        if (newState != FlowState.PointToCashBundle)
+            _hasCustomCashTarget = false;
+
+        FlowState previous = currentState;
+        currentState = newState;
+        UpdateTrackedTarget();
+        RefreshArrow();
+
+        if (newState != FlowState.Done)
+            ShowMessage(newState);
+
+        if (newState != previous)
+            OnFlowStateChanged?.Invoke(newState);
+    }
+
+    private void UpdateTrackedTarget()
+    {
+        if (currentState == FlowState.PointToCashBundle && _hasCustomCashTarget) return;
+        Transform t = TargetForState(currentState);
+        if (t != null) _trackedTarget = t;
+    }
+
+    private void RefreshArrow()
+    {
+        if (currentState == FlowState.Done || _suppressCount > 0)
+            HideArrowVisual();
+        else
+            ShowArrowVisual();
+    }
+
+    private void ShowArrowVisual()
+    {
+        if (arrowRenderer == null || _trackedTarget == null) return;
+        if (_arrowVisible) return; 
+        _arrowVisible = true;
+        arrowRenderer.enabled = true;
+    }
+
+    private void HideArrowVisual()
+    {
+        if (arrowRenderer == null) return;
+        if (!_arrowVisible) return; 
+        _arrowVisible = false;
+        arrowRenderer.enabled = false;
+    }
+
+    private Transform TargetForState(FlowState state)
+    {
+        switch (state)
+        {
+            case FlowState.PointToReception: return receptionTarget;
+            case FlowState.PointToCashBundle: return cashBundleTarget;
+            case FlowState.PointToUnlockPoint: return unlockPointTarget;
+            case FlowState.PointToEmergencyUnlockPoint: return emergencyUnlockPointTarget;
+            case FlowState.PointToDoctorRoom: return doctorRoomTarget;
+            case FlowState.PointToCapsuleCounter: return capsuleCounterTarget;
+            case FlowState.PointToTreatmentChair: return activeTreatmentChairTarget;
+            case FlowState.PointToEmergencyBed: return emergencyBedTarget;
+            case FlowState.PointToEmergencyCapsule: return emergencyCapsuleTarget;
+            default: return null;
+        }
+    }
+}

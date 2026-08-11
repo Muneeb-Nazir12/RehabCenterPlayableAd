@@ -1,0 +1,63 @@
+{
+    "BuildID": "716f17ea-a163-45c1-89a2-352cff9ee6b9",
+    "Command": "project:deploy",
+    "ProjectID": "497362e652d74ea40bd61cf20a79b26b",
+    "ProjectStateHash": "3c2ec20aff09f1c901e7ca5a849fbd6c25bca850ae3246570ae3bf49f2a522c4",
+    "StageCompletedAt": 3,
+    "EarliestFatalError": 0,
+    "StartTime": 1786370568649,
+    "EndTime": 1786370603189,
+    "PlaygroundUserID": 37649,
+    "OperatingSystem": "win32",
+    "UnityPackageID": null,
+    "TargetPlatform": "playground",
+    "UnityVersion": "6000.0.79f1",
+    "LunaVersion": "7.2.0",
+    "LogCount": 2,
+    "Logs": [
+        {
+            "LogID": "03431184-9d4c-4b0a-80a9-b7b1b1347760",
+            "Order": 1,
+            "Timestamp": 1786370603715,
+            "Stage": 3,
+            "ErrorType": 3,
+            "ErrorCode": "LP3007",
+            "Description": "You are not using any custom events",
+            "Details": [
+                "You are not using any custom events. It is recommended to use custom events to have a better understanding of the playable."
+            ],
+            "DescriptionValues": [
+                ""
+            ],
+            "DetailsValues": [
+                ""
+            ],
+            "LogCount": 1,
+            "LinePosition": null,
+            "FilePath": "",
+            "ClassName": "",
+            "MemberName": "",
+            "Severity": 0
+        },
+        {
+            "LogID": "a869f082-08fd-44d0-9517-803efc3cd57d",
+            "Order": 1,
+            "Timestamp": 1786370603717,
+            "Stage": 3,
+            "ErrorType": 3,
+            "ErrorCode": "LP3011",
+            "Description": "You are not using any LunaPlaygroundFields attributes.",
+            "Details": [
+                "You are not using any LunaPlaygroundFields attributes, it allows you to configure your playable to different concepts to find the best variation, which can drastically improve playable performance on all ad networks."
+            ],
+            "DescriptionValues": null,
+            "DetailsValues": null,
+            "LogCount": 1,
+            "LinePosition": null,
+            "FilePath": "",
+            "ClassName": "",
+            "MemberName": "",
+            "Severity": 0
+        }
+    ]
+}

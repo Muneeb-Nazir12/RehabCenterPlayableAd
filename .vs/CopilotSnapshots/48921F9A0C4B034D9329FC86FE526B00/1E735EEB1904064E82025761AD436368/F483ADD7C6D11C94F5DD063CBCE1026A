@@ -1,0 +1,173 @@
+﻿using System.Collections;
+using UnityEngine;
+
+public class TreatmentAreaManager : MonoBehaviour
+{
+    [SerializeField] private Transform chairTarget;
+    public Transform ChairTarget => chairTarget;
+
+    [SerializeField] private Transform player;
+    [SerializeField] private Collider areaTrigger;
+    [SerializeField] private float armProximityRadius = 2f;
+
+    [SerializeField] private GameObject capsulePanel;
+
+    [SerializeField] private ParticleSystem treatmentVFX;
+    [SerializeField] private float vfxYOffset = 1f;
+
+    [SerializeField] private Transform exitWaypoint0;
+    [SerializeField] private Transform exitWaypoint1;
+    [SerializeField] private Transform exitWaypoint2;
+
+    private PatientController _assignedPatient;
+    private float _armProximitySqr;
+
+    public bool IsOccupied { get; private set; }
+    public bool playerInsideTrigger;
+    private bool _patientReachedChair;
+
+    private Transform[] _exitPath;
+    private readonly System.Action<PatientController> _onPatientExitComplete = p => p.gameObject.SetActive(false);
+
+    private Transform _vfxTransform;
+    private GameObject _playerGO;
+
+    private DoctorCounterManager DoctorCounter => GameManager.Instance?.doctor;
+    private MedicineDeliveryManager MedicineDelivery => GameManager.Instance?.medicineDelivery;
+    private PlayerMedicinePanel MedicinePanel => GameManager.Instance?.playerMedicinePanel;
+    private AudioManager Audio => GameManager.Instance?.audioManager;
+    private TutorialPanelController TutorialPanel => GameManager.Instance?.tutorialPanel;
+
+    private void Awake()
+    {
+        _armProximitySqr = armProximityRadius * armProximityRadius;
+    }
+
+    private void Start()
+    {
+        _vfxTransform = treatmentVFX.transform;
+        _playerGO = player.gameObject;
+
+        int count = (exitWaypoint0 != null ? 1 : 0)
+                  + (exitWaypoint1 != null ? 1 : 0)
+                  + (exitWaypoint2 != null ? 1 : 0);
+        if (count > 0)
+        {
+            _exitPath = new Transform[count];
+            int i = 0;
+            if (exitWaypoint0 != null) _exitPath[i++] = exitWaypoint0;
+            if (exitWaypoint1 != null) _exitPath[i++] = exitWaypoint1;
+            if (exitWaypoint2 != null) _exitPath[i] = exitWaypoint2;
+        }
+
+        areaTrigger.enabled = false;
+        capsulePanel.SetActive(false);
+
+        treatmentVFX.Stop();
+        treatmentVFX.gameObject.SetActive(false);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!IsPlayer(other) || !IsOccupied || !_patientReachedChair || CapsuleManager.Count <= 0) return;
+        playerInsideTrigger = true;
+        CompleteDelivery();
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (!IsPlayer(other)) return;
+        playerInsideTrigger = false;
+    }
+
+    public void RegisterDelivery(PatientController patient)
+    {
+        _assignedPatient = patient;
+        IsOccupied = true;
+        _patientReachedChair = false;
+        capsulePanel.SetActive(false);
+        areaTrigger.enabled = false;
+        patient.SetAssignedTreatmentArea(this);
+    }
+
+    public void PatientReachedTreatmentChair()
+    {
+        if (!IsOccupied || _assignedPatient == null || _patientReachedChair) return;
+        _patientReachedChair = true;
+        ArmDelivery();
+    }
+
+    public void ArmDelivery()
+    {
+        if (!IsOccupied || _assignedPatient == null || !_patientReachedChair) return;
+
+        capsulePanel.SetActive(true);
+        areaTrigger.enabled = true;
+
+        if (CapsuleManager.Count <= 0) return;
+
+        Vector3 triggerPos = areaTrigger.transform.position;
+        Vector3 diff = player.position - triggerPos;
+        if (!playerInsideTrigger && diff.sqrMagnitude <= _armProximitySqr)
+        {
+            playerInsideTrigger = true;
+            CompleteDelivery();
+        }
+    }
+
+    private void CompleteDelivery()
+    {
+        if (!IsOccupied) return;
+        playerInsideTrigger = false;
+        StartCoroutine(FinishAfterFrame());
+    }
+
+    private IEnumerator FinishAfterFrame()
+    {
+        yield return null;
+
+        capsulePanel.SetActive(false);
+
+        _vfxTransform.position = new Vector3(
+            chairTarget.position.x,
+            chairTarget.position.y + vfxYOffset,
+            chairTarget.position.z);
+        treatmentVFX.gameObject.SetActive(true);
+        treatmentVFX.Play();
+
+        Audio?.PlayTreatmentCompleteSound();
+        CapsuleManager.RemoveMedicine();
+        MedicinePanel?.HideAfterDelivery();
+
+        PatientController completed = _assignedPatient;
+
+        DoctorCounter.FreeTreatmentChair(completed);
+        DoctorCounter.OnTreatmentDeliveryCompleted();
+
+        SendPatientOut(completed);
+        MedicineDelivery?.OnDeliveryComplete(completed);
+
+        IsOccupied = false;
+        _patientReachedChair = false;
+        _assignedPatient = null;
+        playerInsideTrigger = false;
+        areaTrigger.enabled = false;
+
+        TutorialPanel?.ShowStep();
+
+        DoctorCounter.OnTreatmentComplete();
+    }
+
+    private void SendPatientOut(PatientController patient)
+    {
+        if (_exitPath != null)
+            patient.LeaveViaWaypoints(_exitPath, _onPatientExitComplete);
+        else
+            patient.gameObject.SetActive(false);
+    }
+
+    private bool IsPlayer(Collider other) =>
+        other.gameObject == _playerGO || other.transform.root.gameObject == _playerGO;
+
+    public Transform GetNextOccupiedChairTarget() => IsOccupied ? chairTarget : null;
+}
